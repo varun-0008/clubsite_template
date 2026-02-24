@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Your Club Name</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/syle.css">
+</head>
+<body>
+    <header>
+        <!-- The navigation bar will be dynamically populated by script.js -->
+        <nav>
+            <a href="home.html" class="logo"><img src="assets/logo.png" alt="Club Logo" /></a>
+            <div class="nav-content">
+                <ul class="nav-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="members.html">Board members</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="announcements.html">Announcements</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                    <li><a href="home.html#contact">Contact Us</a></li>
+                </ul>
+                <div class="auth-section">
+                    <!-- This section is managed by script.js -->
+                </div>
+            </div>
+             <div class="hamburger">
+                 <div class="line"></div>
+                 <div class="line"></div>
+                 <div class="line"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>Edit My Profile</h2>
+            <form id="profile-form" class="admin-form">
+                <div class="form-group">
+                    <label for="email">Email (cannot be changed)</label>
+                    <input type="email" id="email" name="email" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="roll_no">Roll Number</label>
+                    <input type="text" id="roll_no" name="roll_no">
+                </div>
+                <div class="form-group">
+                    <label for="mobile_no">Mobile Number</label>
+                    <input type="tel" id="mobile_no" name="mobile_no">
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="">-- Select Gender --</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" name="bio" rows="4" placeholder="Tell us a bit about yourself..."></textarea>
+                </div>
+                <button type="submit" class="cta-button">Update Profile</button>
+                <p id="profile-message"></p>
+            </form>
+        </section>
+
+        <section class="content-section">
+            <h2>Change Password</h2>
+            <form id="password-form" class="admin-form">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" name="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword" required>
+                </div>
+                <button type="submit" class="cta-button">Change Password</button>
+                <p id="password-message"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const manageAuthUI = async () => {
+                const authSection = document.querySelector('.auth-section');
+                const navLinksList = document.querySelector('.nav-links');
+
+                if (!authSection || !navLinksList) return;
+                const authButtons = authSection.querySelector('.auth-buttons-container');
+                const profilePic = authSection.querySelector('.profile-pic');
+                
+                try {
+                    const response = await fetch('/api/session');
+                    const session = await response.json();
+                    let isLoggedIn = false;
+
+                    if (session.loggedIn) {
+                        isLoggedIn = true;
+
+                        if (!document.querySelector('.user-email')) {
+                            if (authButtons) authButtons.style.display = 'none';
+
+                            if (!window.location.pathname.endsWith('/profile.html')) {
+                                const profileLi = document.createElement('li');
+                                const profileLink = document.createElement('a');
+                                profileLink.href = '/profile.html';
+                                profileLink.textContent = 'My Profile';
+                                profileLink.className = 'auth-button profile-button';
+                                profileLi.appendChild(profileLink);
+                                navLinksList.appendChild(profileLi);
+                            }
+
+                            const userInfo = document.createElement('a');
+                            userInfo.href = '/profile.html';
+                            userInfo.className = 'user-email';
+                            userInfo.textContent = session.user.email;
+                            userInfo.style.textDecoration = 'none';
+
+                            const logoutButton = document.createElement('a');
+                            logoutButton.href = '#';
+                            logoutButton.textContent = 'Logout';
+                            logoutButton.className = 'auth-button';
+                            logoutButton.onclick = async (e) => {
+                                e.preventDefault();
+                                await fetch('/api/logout', { method: 'POST' });
+                                window.location.href = '/get-started.html';
+                            };
+                            
+                            authSection.prepend(userInfo);
+                            authSection.appendChild(logoutButton);
+                        }
+                    }
+                    return isLoggedIn;
+                } catch (error) {
+                    console.error('Error checking session status:', error);
+                    return false;
+                }
+            };
+
+            const profileForm = document.getElementById('profile-form');
+            const passwordForm = document.getElementById('password-form');
+            const profileMessage = document.getElementById('profile-message');
+            const passwordMessage = document.getElementById('password-message');
+
+            // Wait for the global UI manager to confirm the session first.
+            const isLoggedIn = await manageAuthUI();
+
+            // Fetch and populate profile data
+            if (isLoggedIn) {
+                const profileRes = await fetch('/api/profile');
+                const profile = await profileRes.json();
+                profileForm.email.value = profile.email;
+                profileForm.name.value = profile.name || '';
+                profileForm.roll_no.value = profile.roll_no || '';
+                profileForm.mobile_no.value = profile.mobile_no || '';
+                profileForm.gender.value = profile.gender || '';
+                profileForm.bio.value = profile.bio || '';
+            } else {
+                window.location.href = '/login.html'; // Redirect if not logged in
+            }
+
+            // Handle profile update
+            profileForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const updatedData = {
+                    name: profileForm.name.value,
+                    roll_no: profileForm.roll_no.value,
+                    mobile_no: profileForm.mobile_no.value,
+                    bio: profileForm.bio.value,
+                    gender: profileForm.gender.value
+                };
+                const res = await fetch('/api/profile', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedData)
+                });
+                const data = await res.json();
+                profileMessage.textContent = data.message;
+                profileMessage.style.color = res.ok ? 'var(--gold)' : '#ff6b6b';
+            });
+
+            // Handle password change
+            passwordForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const res = await fetch('/api/profile/password', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ currentPassword: passwordForm.currentPassword.value, newPassword: passwordForm.newPassword.value })
+                });
+                const data = await res.json();
+                passwordMessage.textContent = data.message;
+                passwordMessage.style.color = res.ok ? 'var(--gold)' : '#ff6b6b';
+                if (res.ok) passwordForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>

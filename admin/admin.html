@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Your Club Name</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/syle.css">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <style>
+        .admin-section { margin-bottom: 3rem; }
+        .admin-section h3 { border-bottom: 2px solid var(--gold); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        .admin-form .form-group { display: flex; flex-direction: column; }
+        .data-list { list-style: none; padding: 0; }
+        .data-item { background-color: var(--dark-bg); padding: 1rem; border-radius: 5px; margin-bottom: 1rem; border: 1px solid #2a2a2a; display: flex; justify-content: space-between; align-items: center; }
+        .data-item p { margin: 0 0 0.5rem 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="./home.html" class="logo"><img src="/assets/logo.png" alt="Club Logo" /></a>
+            <div class="nav-content">
+                <!-- View Site button removed as requested -->
+                <div class="auth-section">
+                    <button id="logout-btn" class="auth-button signup">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>Welcome, Admin!</h2>
+
+            <div class="admin-section">
+                <h3>Manage Settings</h3>
+                <form id="settings-form" class="admin-form">
+                    <div class="form-group">
+                        <label for="club_name">Club Name</label>
+                        <input type="text" id="club_name" name="club_name">
+                    </div>
+                    <div class="form-group">
+                        <label for="hero_title">Homepage Hero Title</label>
+                        <input type="text" id="hero_title" name="hero_title">
+                    </div>
+                    <div class="form-group">
+                        <label for="hero_subtitle">Homepage Hero Subtitle</label>
+                        <input type="text" id="hero_subtitle" name="hero_subtitle">
+                    </div>
+                    <div class="form-group">
+                        <label for="club_ranking">Club Ranking Text</label>
+                        <input type="text" id="club_ranking" name="club_ranking" placeholder="#1 Biggest Club">
+                    </div>
+                    <div class="form-group">
+                        <label for="months_active">Months Active</label>
+                        <input type="text" id="months_active" name="months_active" placeholder="12+">
+                    </div>
+                    <div class="form-group">
+                        <label for="core_members">Core Members</label>
+                        <input type="text" id="core_members" name="core_members" placeholder="20+">
+                    </div>
+                    <div class="form-group">
+                        <label for="workshops_conducted">Workshops Conducted</label>
+                        <input type="text" id="workshops_conducted" name="workshops_conducted" placeholder="50+">
+                    </div>
+                    <div class="form-group">
+                        <label for="partnerships">Partnerships</label>
+                        <input type="text" id="partnerships" name="partnerships" placeholder="5+">
+                    </div>
+                    <!-- Mission Statement input removed as requested -->
+
+                    <h4>"Why Join" Section</h4>
+                    <div class="form-group">
+                        <label for="why_join_1_title">Card 1 Title</label>
+                        <input type="text" id="why_join_1_title" name="why_join_1_title">
+                    </div>
+                    <div class="form-group">
+                        <label for="why_join_1_text">Card 1 Text</label>
+                        <textarea id="why_join_1_text" name="why_join_1_text" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="why_join_2_title">Card 2 Title</label>
+                        <input type="text" id="why_join_2_title" name="why_join_2_title">
+                    </div>
+                    <div class="form-group">
+                        <label for="why_join_2_text">Card 2 Text</label>
+                        <textarea id="why_join_2_text" name="why_join_2_text" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="why_join_3_title">Card 3 Title</label>
+                        <input type="text" id="why_join_3_title" name="why_join_3_title">
+                    </div>
+                    <div class="form-group">
+                        <label for="why_join_3_text">Card 3 Text</label>
+                        <textarea id="why_join_3_text" name="why_join_3_text" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="why_join_4_title">Card 4 Title</label>
+                        <input type="text" id="why_join_4_title" name="why_join_4_title">
+                    </div>
+                    <div class="form-group">
+                        <label for="why_join_4_text">Card 4 Text</label>
+                        <textarea id="why_join_4_text" name="why_join_4_text" rows="3"></textarea>
+                    </div>
+
+                    <h4>"Our Vision" Section</h4>
+                    <div class="form-group">
+                        <label for="vision_subtitle">Vision Subtitle</label>
+                        <textarea id="vision_subtitle" name="vision_subtitle" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="vision_1_title">Card 1 Title</label>
+                        <input type="text" id="vision_1_title" name="vision_1_title">
+                    </div>
+                    <div class="form-group">
+                        <label for="vision_1_text">Card 1 Text</label>
+                        <textarea id="vision_1_text" name="vision_1_text" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="vision_2_title">Card 2 Title</label>
+                        <input type="text" id="vision_2_title" name="vision_2_title">
+                    </div>
+                    <div class="form-group">
+                        <label for="vision_2_text">Card 2 Text</label>
+                        <textarea id="vision_2_text" name="vision_2_text" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="vision_3_title">Card 3 Title</label>
+                        <input type="text" id="vision_3_title" name="vision_3_title">
+                    </div>
+                    <div class="form-group">
+                        <label for="vision_3_text">Card 3 Text</label>
+                        <textarea id="vision_3_text" name="vision_3_text" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="join_form_link">Join Form Link</label>
+                        <input type="url" id="join_form_link" name="join_form_link">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp_group_link">Social Media / WhatsApp Group Link</label>
+                        <input type="url" id="whatsapp_group_link" name="whatsapp_group_link">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_email">Contact Email (Footer)</label>
+                        <input type="email" id="contact_email" name="contact_email" placeholder="yourclub@yourschool.edu">
+                    </div>
+
+                    <h4>Footer Social Links</h4>
+                    <div class="form-group">
+                        <label for="social_instagram">Instagram URL</label>
+                        <input type="url" id="social_instagram" name="social_instagram" placeholder="https://instagram.com/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="social_discord">Discord URL</label>
+                        <input type="url" id="social_discord" name="social_discord" placeholder="https://discord.gg/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="social_linkedin">LinkedIn URL</label>
+                        <input type="url" id="social_linkedin" name="social_linkedin" placeholder="https://linkedin.com/in/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="social_github">GitHub URL</label>
+                        <input type="url" id="social_github" name="social_github" placeholder="https://github.com/...">
+                    </div>
+                    <button type="submit" class="cta-button">Update Settings</button>
+                </form>
+            </div>
+
+            <!-- Events Management -->
+            <div class="admin-section">
+                <h3>Manage Events</h3>
+                <form id="event-form" class="admin-form">
+                    <input type="hidden" name="id">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" placeholder="Event Title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" name="location" placeholder="Location" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" placeholder="Description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Registration Link</label>
+                        <input type="url" name="registration_link" placeholder="https://forms.gle/example">
+                    </div>
+                                    <div class="form-group">
+                                        <label>Event Image URL</label>
+                                        <input type="url" name="image_url" placeholder="https://example.com/image.jpg">
+                                    </div>
+                    <button type="submit" class="cta-button">Add Event</button>
+                    <button type="button" class="auth-button" style="display: none;">Cancel Edit</button>
+                </form>
+                <div id="events-list" class="data-list"></div>
+            </div>
+
+            <!-- Announcements Management -->
+            <div class="admin-section">
+                <h3>Manage Announcements</h3>
+                <form id="announcement-form" class="admin-form">
+                    <input type="hidden" name="id">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" placeholder="Announcement Title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Content</label>
+                        <textarea name="content" placeholder="Content" required rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Add Announcement</button>
+                    <button type="button" class="auth-button" style="display: none;">Cancel Edit</button>
+                </form>
+                <div id="announcements-list" class="data-list"></div>
+            </div>
+
+            <!-- Gallery Management -->
+            <div class="admin-section">
+                <h3>Manage Gallery Sections</h3>
+                <form id="gallery-section-form" class="admin-form">
+                    <input type="hidden" name="id">
+                    <div class="form-group">
+                        <label>Section Title</label>
+                        <input type="text" name="title" placeholder="e.g., Tech Fest 2024" required>
+                    </div>
+                    <p>Provide up to 6 image URLs for this section.</p>
+                    <div class="form-group">
+                        <label>Image URL 1</label>
+                        <input type="url" name="image_url_1" placeholder="https://example.com/image1.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL 2</label>
+                        <input type="url" name="image_url_2" placeholder="https://example.com/image2.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL 3</label>
+                        <input type="url" name="image_url_3" placeholder="https://example.com/image3.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL 4</label>
+                        <input type="url" name="image_url_4" placeholder="https://example.com/image4.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL 5</label>
+                        <input type="url" name="image_url_5" placeholder="https://example.com/image5.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL 6</label>
+                        <input type="url" name="image_url_6" placeholder="https://example.com/image6.jpg">
+                    </div>
+                    <button type="submit" class="cta-button">Add Gallery Section</button>
+                    <button type="button" class="auth-button" style="display: none;">Cancel Edit</button>
+                </form>
+                <div id="gallery-sections-list" class="data-list"></div>
+            </div>
+
+            <!-- Board Members Management -->
+            <div class="admin-section">
+                <h3>Manage Board Members</h3>
+                <form id="board-member-form" class="admin-form">
+                    <input type="hidden" name="id">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <input type="text" name="role" placeholder="Role (e.g., President)" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" required>
+                            <option value="Leadership">Leadership Team</option>
+                            <option value="Core" selected>Core Members</option>
+                            <option value="Technical">Department/Technical Team</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="contact@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Photo URL</label>
+                        <input type="url" name="photo_url" placeholder="Image URL">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn URL</label>
+                        <input type="url" name="linkedin_url" placeholder="LinkedIn Profile URL">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub URL</label>
+                        <input type="url" name="github_url" placeholder="GitHub Profile URL">
+                    </div>
+                    <button type="submit" class="cta-button" id="board-member-submit-btn">Add Board Member</button>
+                    <button type="button" id="board-member-cancel-btn" class="auth-button" style="display: none;">Cancel Edit</button>
+                </form>
+                <div id="board-members-list" class="data-list"></div>
+            </div>
+
+            <!-- Members Management -->
+            <div class="admin-section">
+                <h3>Manage Members</h3>
+                <div id="members-list" class="data-list"></div>
+            </div>
+
+            <!-- Resources Management -->
+            <div class="admin-section">
+                <h3>Manage Resources</h3>
+                <form id="resource-form" class="admin-form">
+                    <input type="hidden" name="id">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" placeholder="Resource Title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Link</label>
+                        <input type="url" name="link" placeholder="https://example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" placeholder="Description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="url" name="image_url" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <button type="submit" class="cta-button">Add Resource</button>
+                    <button type="button" class="auth-button" style="display: none;">Cancel Edit</button>
+                </form>
+                <div id="resources-list" class="data-list"></div>
+            </div>
+
+        </section>
+    </main>
+    
+    <script src="/js/admin.js"></script>
+</body>
+</html>

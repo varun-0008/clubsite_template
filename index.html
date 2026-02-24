@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Alan Turing Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/syle.css">
+</head>
+<body class="loading-body">
+    <div class="background-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <div class="loader-container">
+        <h1 class="loading-title-glow">Alan Turing Club</h1>
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const title = document.querySelector('.loading-title-glow');
+
+            // Interactive glow effect
+            document.body.addEventListener('mousemove', (e) => {
+                const rect = title.getBoundingClientRect();
+                // Calculate cursor position relative to the center of the text
+                const x = e.clientX - (rect.left + rect.width / 2);
+                const y = e.clientY - (rect.top + rect.height / 2);
+
+                // Update CSS custom properties. The division smooths out the movement.
+                title.style.setProperty('--glow-x', `${-x / 30}px`);
+                title.style.setProperty('--glow-y', `${-y / 30}px`);
+            });
+
+            // Redirect after the animation completes (3 seconds)
+            setTimeout(() => {
+                document.body.classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = 'get-started.html';
+                }, 500); // Wait for fade-out transition
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

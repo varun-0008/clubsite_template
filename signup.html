@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Your Club Name</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/syle.css">
+</head>
+<body>
+    <main>
+        <section class="content-section auth-form-container">
+            <h2>Create Your Account</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input type="text" id="first_name" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" id="last_name" name="last_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <div class="gender-radio-group">
+                        <input type="radio" id="male" name="gender" value="Male">
+                        <label for="male">Male</label>
+
+                        <input type="radio" id="female" name="gender" value="Female">
+                        <label for="female">Female</label>
+
+                        <input type="radio" id="other" name="gender" value="Other">
+                        <label for="other">Other</label>
+
+                        <input type="radio" id="not-say" name="gender" value="Prefer not to say">
+                        <label for="not-say">Prefer not to say</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="roll_no">Roll Number</label>
+                    <input type="text" id="roll_no" name="roll_no" required>
+                </div>
+                <div class="form-group">
+                    <label for="mobile_no">Mobile Number</label>
+                    <input type="tel" id="mobile_no" name="mobile_no">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="cta-button">Sign Up</button>
+                <p id="form-message"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById('signup-form');
+        const messageEl = document.getElementById('form-message');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = form.email.value;
+            const password = form.password.value;
+            const first_name = form.first_name.value;
+            const last_name = form.last_name.value;
+            const roll_no = form.roll_no.value;
+            const mobile_no = form.mobile_no.value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value;
+
+            if (!gender) {
+                messageEl.textContent = 'Please select a gender option.';
+                messageEl.style.color = '#ff6b6b';
+                return;
+            }
+
+            const response = await fetch('/api/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, first_name, last_name, roll_no, mobile_no, gender })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                messageEl.textContent = 'Signup successful! You can now log in.';
+                messageEl.style.color = 'var(--gold)';
+                setTimeout(() => window.location.href = '/login.html', 2000);
+            } else {
+                messageEl.textContent = data.message;
+                messageEl.style.color = '#ff6b6b';
+            }
+        });
+    </script>
+</body>
+</html>

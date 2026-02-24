@@ -1,0 +1,1310 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+/* Define Color Palette */
+:root {
+    --gold: #D4AF37;
+    --dark-bg: #121212;
+    --dark-card: #1E1E1E;
+    --light-gray: #B3B3B3;
+    --white: #FFFFFF;
+}
+
+/* General Body Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--dark-bg);
+    color: var(--light-gray);
+    line-height: 1.6;
+}
+
+/* Header and Navigation */
+header {
+    background-color: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #2a2a2a;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--gold);
+    text-decoration: none;
+}
+
+nav .logo img {
+    height: 40px; /* Keep nav logo height */
+    width: 40px; /* Make it square */
+    vertical-align: middle;
+    border-radius: 8px; /* Creates rounded corners */
+    object-fit: cover;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.7); /* Golden Glow */
+}
+
+nav .nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav .nav-links li a {
+    text-decoration: none;
+    color: var(--light-gray);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav .nav-links li a:hover, nav .nav-links li a.active {
+    color: var(--gold);
+}
+
+/* Main Content */
+main {
+    padding: 2rem 5%;
+}
+
+.content-section {
+    background: none; /* Make default content sections transparent */
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.content-section:not(.hero):not(.about-mission-section):not(.why-join-section):not(.vision-section) {
+    background-color: var(--dark-card);
+    border: 1px solid #2a2a2a;
+}
+
+h1, h2, h3 {
+    color: var(--white);
+}
+
+/* Hero Section on Homepage */
+.hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background-color: var(--gold);
+    color: var(--dark-bg);
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none; /* Ensure buttons don't have borders */
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Reusable Gradient Text Style */
+.gradient-text {
+    background: linear-gradient(90deg, var(--gold) 0%, #4D94FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
+}
+
+/* Page Logo (for hero/landing sections) */
+.page-logo {
+    display: block;
+    margin: 0 auto 2rem auto;
+    width: 192px;
+    height: 192px;
+    border-radius: 20px; /* Creates rounded corners for the larger logo */
+    object-fit: cover;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.6); /* Golden Glow */
+}
+
+/* Stats Section */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1000px; /* Constrain the width of the section */
+    margin: 0 auto 2rem auto; /* Center the section horizontally */
+    text-align: center;
+}
+
+.stat-card {
+    background-color: var(--dark-card);
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin: 0 0 0.5rem 0;
+}
+
+.stat-card p {
+    margin: 0;
+    color: var(--light-gray);
+}
+
+/* About & Mission Section */
+.about-mission-section {
+    border: none;
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05) 30%, transparent 60%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.about-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem auto;
+}
+
+.about-intro h2 {
+    font-size: 2.5rem;
+}
+
+.about-subtitle {
+    font-size: 1.1rem;
+    color: var(--light-gray);
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.mission-left h3 {
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.mission-points {
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem;
+}
+
+.mission-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.mission-points i {
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+.mission-points h4 {
+    margin: 0 0 0.25rem 0;
+    color: var(--white);
+    font-size: 1.2rem;
+}
+
+.mission-points p {
+    margin: 0;
+}
+
+.mission-right {
+    background-color: var(--dark-card);
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+}
+
+.mini-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.mini-stat-card h4 {
+    font-size: 2rem;
+    color: var(--gold);
+    margin: 0 0 0.25rem 0;
+}
+
+.mini-stat-card p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Why Join Section */
+.why-join-section {
+    border: none;
+    background: none;
+}
+
+/* --- UNIFIED CARD & GRID SYSTEM --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.why-join-card {
+    position: relative;
+    padding: 2rem;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    background-color: var(--dark-card);
+    z-index: 1;
+}
+
+.event-image {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0 0 1rem 0;
+}
+
+.why-join-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent,
+        var(--glow-color),
+        transparent 30%
+    );
+    animation: rotate 4s linear infinite;
+    z-index: -2;
+}
+
+.why-join-card::after {
+    content: '';
+    position: absolute;
+    inset: 2px; /* This creates the border thickness */
+    background-color: var(--dark-card);
+    border-radius: 10px;
+    z-index: -1;
+}
+
+.why-join-card i {
+    font-size: 2.5rem;
+    color: var(--glow-color);
+    margin-bottom: 1rem;
+}
+
+.why-join-card h4 {
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Vision Section */
+.vision-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(45deg, #b88a2e, #e6c570, #b88a2e);
+    color: var(--dark-bg);
+    text-align: center;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+}
+
+.vision-content h2 {
+    font-size: 2.5rem;
+    color: var(--dark-bg);
+    margin-bottom: 1rem;
+}
+
+.vision-content > p {
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.vision-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.vision-card:hover {
+    transform: translateY(-10px);
+}
+
+.vision-card i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark-bg);
+    opacity: 0.8;
+}
+
+.vision-card h4 {
+    font-size: 1.3rem;
+    color: var(--dark-bg);
+    margin-bottom: 0.5rem;
+}
+
+.vision-cta {
+    margin-top: 4rem;
+}
+
+.vision-cta h3 {
+    font-size: 1.8rem;
+    color: var(--dark-bg);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.eye-button {
+    position: relative;
+    padding-left: 3.5rem; /* Make space for the eye */
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--dark-bg) !important;
+    color: var(--gold) !important;
+}
+
+.eye {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    overflow: hidden;
+    transition: transform 0.2s ease-out;
+}
+
+.pupil {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: #121212;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+}
+
+.eye-button:hover .eye {
+    transform: translateY(-50%) scaleY(0.1); /* Close the eye on hover */
+    transition-duration: 0.1s;
+}
+
+/* Announcement List Styles */
+.announcement-list .announcement-item {
+    border-bottom: 1px solid #2a2a2a;
+    padding: 1.5rem 0;
+}
+
+.announcement-list .announcement-item:last-child {
+    border-bottom: none;
+}
+
+.announcement-item h3 {
+    margin-top: 0;
+    color: var(--gold);
+}
+
+/* This ensures that long text inside an announcement item will wrap properly */
+.announcement-item p {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-all;
+    /* Ensures white space is handled normally, allowing wrapping */
+    white-space: pre-wrap; /* This will preserve line breaks and wrap text */
+}
+
+/* Resource Card Styles */
+.resource-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block; /* Ensure the link takes up the full card space */
+    height: 100%;
+}
+
+.resource-card {
+    background-color: var(--dark-card);
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.resource-card-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.resource-card-title {
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin: 1rem 1.5rem 0.5rem 1.5rem;
+}
+
+.resource-card-description {
+    font-size: 0.9rem;
+    color: var(--light-gray);
+    margin: 0 1.5rem 1.5rem 1.5rem;
+    flex-grow: 1;
+}
+
+/* Specific override for resources page to have 3 columns */
+#resources-list.card-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--white);
+    color: var(--dark-bg);
+    padding: 4rem 5% 2rem 5%;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    align-items: start;
+    margin: 0 auto;
+}
+
+.footer-about .logo {
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.footer-about .logo img {
+    height: auto;
+    width: 150px;
+    box-shadow: none;
+    border: 2px solid var(--dark-bg);
+}
+
+.footer-about p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.main-footer h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--dark-bg);
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a, .footer-contact a {
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover, .footer-contact a:hover {
+    color: var(--gold);
+}
+
+.footer-contact p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-social .social-links {
+    display: flex;
+    flex-direction: row; /* Display icons in a row */
+    gap: 1rem; /* Space between icons */
+    align-items: center; /* Vertically center the icons */
+}
+
+.footer-social .social-links a {
+    display: inline-flex; /* Use flex to center the icon inside */
+    align-items: center;
+    justify-content: center;
+    width: 40px; /* Define width for the circle */
+    height: 40px; /* Define height for the circle */
+    border-radius: 50%; /* Make it a circle */
+    background-color: #e0e0e0; /* Light gray background for the circle */
+    color: var(--dark-bg);
+    font-size: 1.2rem; /* Adjust icon size */
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-social .social-links a:hover {
+    background-color: var(--dark-bg);
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+    opacity: 0.7;
+}
+
+/* Members Page Styles */
+.member-card {
+    position: relative;
+    background-color: var(--dark-card);
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.member-card .member-photo-container {
+    position: relative;
+    margin: 0 auto 1.5rem auto;
+    width: 140px;
+    height: 140px;
+}
+
+.member-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--gold);
+    display: block;
+}
+
+.member-name {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin: 0;
+}
+
+.member-role {
+    color: var(--gold);
+    font-weight: 500;
+    margin: 0.25rem 0 1rem 0;
+}
+
+.member-contact a {
+    color: var(--light-gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.member-contact a:hover {
+    color: var(--gold);
+}
+
+.team-category-section {
+    margin-bottom: 4rem;
+}
+.team-category-section h3 {
+    text-align: center;
+    font-size: 2rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Social Links for Member Cards */
+.member-card .social-links {
+    position: absolute;
+    bottom: -60px; /* Position below the card initially */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    background-color: var(--dark-card);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--gold);
+    z-index: 2;
+}
+
+.member-card:hover .social-links {
+    opacity: 1;
+    bottom: 10px; /* Move up on hover */
+}
+
+.member-card .social-links a {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin: 0 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.member-card .social-links a i {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.member-card .social-links a:hover i {
+    background-color: var(--gold);
+    color: var(--dark-bg);
+    transform: translateY(-3px);
+}
+
+/* Gallery Page Styles */
+.gallery-section {
+    margin-bottom: 4rem;
+}
+
+.gallery-section-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Landing Page Styles */
+/* Landing Page Styles */
+
+/* Landing / Get-Started specific layout to sit above the video background */
+.landing-body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--white);
+}
+
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-background-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45));
+    z-index: -1;
+}
+
+.landing-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 1rem;
+    background: rgba(18,18,18,0.35);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+}
+
+.landing-title {
+    font-size: 2.25rem;
+    margin: 0 0 0.5rem 0;
+    color: var(--white);
+    line-height: 1.1;
+}
+
+@media screen and (min-width: 992px) {
+    .landing-title { font-size: 3rem; }
+}
+
+.landing-subtitle {
+    color: var(--light-gray);
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+
+.landing-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark-bg);
+    padding: 0.9rem 1.6rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(212,175,55,0.18);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.landing-button:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,175,55,0.22); }
+
+.page-logo { width: 160px; height: 160px; margin-bottom: 1.5rem; }
+
+@media screen and (max-width: 480px) {
+    .landing-container { padding: 1.25rem; border-radius: 12px; }
+    .page-logo { width: 120px; height: 120px; }
+    .landing-title { font-size: 1.5rem; }
+}
+
+.loading-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: var(--dark-bg);
+    color: var(--white);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Auth Section Styles */
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.auth-button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.auth-button.signup {
+    background-color: var(--gold);
+    color: var(--dark-bg);
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--gold);
+    display: none; /* Hide by default, will be shown via JS when logged in */
+}
+
+.auth-button:hover {
+    opacity: 0.8;
+}
+
+.auth-button.profile-button {
+    background-color: var(--gold);
+    color: var(--dark-bg);
+}
+
+.auth-button.profile-button.active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+/* Hide the buttons container on desktop */
+.auth-buttons-container {
+    display: contents; /* Behaves as if the container doesn't exist on desktop */
+}
+
+/* Hamburger Menu Styles */
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--light-gray);
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hamburger Animation */
+.hamburger.toggle .line1 {
+    transform: rotate(-45deg) translate(-5px, 6px);
+    background-color: var(--gold);
+}
+
+.hamburger.toggle .line2 {
+    opacity: 0;
+}
+
+.hamburger.toggle .line3 {
+    transform: rotate(45deg) translate(-5px, -6px);
+    background-color: var(--gold);
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+    body {
+        /* Prevents content shifting when scrollbar disappears */
+        overflow-x: hidden;
+    }
+
+    .nav-content {
+        position: fixed;
+        right: 0px;
+        top: 0px;
+        height: 100vh;
+        background-color: var(--dark-card);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 6rem;
+        gap: 2rem;
+        width: 70%;
+        transform: translateX(100%);
+        transition: transform 0.5s ease-in;
+        z-index: 1001; /* Above header */
+    }
+
+    .nav-content.nav-active {
+        transform: translateX(0%);
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        padding: 0;
+    }
+
+    .nav-links li {
+        opacity: 0;
+    }
+
+    .hamburger {
+        display: block;
+        z-index: 1002; /* Above mobile nav */
+    }
+
+    /* Reorder elements for mobile nav */
+    .auth-section {
+        order: 1; /* Move to the top */
+        flex-direction: column;
+    }
+
+    .nav-links {
+        order: 2; /* Move below auth section */
+    }
+
+    .auth-buttons-container {
+        display: flex; /* Make it a flex container on mobile */
+        gap: 1rem;
+    }
+
+    /* Show login/signup on mobile nav and hide profile pic */
+    .auth-button.login, .auth-button.signup {
+        display: inline-block;
+        margin-top: 1rem;
+    }
+
+    .stats-section,
+    .mission-grid,
+    .vision-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-right {
+        margin-top: 2rem;
+    }
+}
+
+@keyframes navLinkFade {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0px);
+    }
+}
+
+/* Show user email on desktop */
+@media screen and (min-width: 769px) {
+    .user-email {
+        display: inline;
+    }
+}
+
+/* Auth Form Styles */
+.auth-form-container {
+    max-width: 500px;
+    margin: 4rem auto;
+}
+
+.auth-form-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--light-gray);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--dark-bg);
+    border: 1px solid #2a2a2a;
+    border-radius: 5px;
+    color: var(--white);
+    font-size: 1rem;    
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+/* Style for admin form when editing */
+.admin-form.editing {
+    border: 1px solid var(--gold);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+#form-message {
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+/* Custom Radio Button Styles for Gender */
+.gender-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.gender-radio-group input[type="radio"] {
+    display: none; /* Hide the default radio button */
+}
+
+.gender-radio-group label {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--dark-bg);
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--light-gray);
+    margin-bottom: 0; /* Override default label margin */
+}
+
+.gender-radio-group input[type="radio"]:checked + label {
+    background-color: var(--gold);
+    color: var(--dark-bg);
+    border-color: var(--gold);
+    font-weight: 500;
+}
+
+.gender-radio-group label:hover {
+    border-color: var(--gold);
+}
+
+/* Loading Page Styles */
+.loading-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--dark-bg);
+    overflow: hidden;
+}
+
+.loader-container {
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* This ensures vertical centering */
+    z-index: 1; /* Ensure it's above the background animation */
+}
+
+.loading-title-glow {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    /* Create a gradient from your logo's colors */
+    background: linear-gradient(90deg, var(--gold) 0%, #4D94FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5)); /* Apply a glow effect */
+    animation: pop-in 2.5s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+.loading-bar-container {
+    width: 100%;
+    height: 10px;
+    background-color: var(--dark-card);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--gold);
+    border-radius: 5px;
+    animation: fill-from-center 3s ease-out forwards;
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+body.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fill-from-center {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* New Background Animation */
+.background-animation {
+    position: fixed; /* Changed to fixed to stay in viewport on scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1; /* Move it behind all content */
+}
+
+.particle {
+    position: absolute;
+    top: -150px; /* Start above the screen */
+    background-color: rgba(212, 175, 55, 0.1); /* Golden particle color */
+    animation: fall-down 25s infinite linear;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+@keyframes fall-down {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Distribute particles randomly */
+.particle:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-duration: 14s; animation-delay: 0s; }
+.particle:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-duration: 10s; animation-delay: 1s; }
+.particle:nth-child(3) { left: 25%; width: 50px; height: 50px; animation-duration: 17s; animation-delay: 1.5s; }
+.particle:nth-child(4) { left: 40%; width: 100px; height: 100px; animation-duration: 13s; animation-delay: 0.2s; }
+.particle:nth-child(5) { left: 50%; width: 40px; height: 40px; animation-duration: 20s; animation-delay: 2s; }
+.particle:nth-child(6) { left: 65%; width: 120px; height: 120px; animation-duration: 12s; animation-delay: 0.5s; }
+.particle:nth-child(7) { left: 75%; width: 60px; height: 60px; animation-duration: 16s; animation-delay: 1.2s; }
+.particle:nth-child(8) { left: 80%; width: 25px; height: 25px; animation-duration: 9s; animation-delay: 2.5s; }
+.particle:nth-child(9) { left: 90%; width: 45px; height: 45px; animation-duration: 13s; animation-delay: 1.8s; }
+.particle:nth-child(10) { left: 5%; width: 70px; height: 70px; animation-duration: 15s; animation-delay: 3s; }
+
+/* Coming Soon Page Styles */
+.coming-soon-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 60vh; /* Make it take up a good portion of the screen */
+    background: none;
+    border: none;
+}
+
+/* This will apply text wrapping to any content inside the admin panel that might overflow. */
+.admin-form {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-all;
+    white-space: normal;
+}
+
+/* (Admin panel custom styles removed per request) */
+
+.coming-soon-container {
+    max-width: 600px;
+}
+
+.coming-soon-container i {
+    font-size: 4rem;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}

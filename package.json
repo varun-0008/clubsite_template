@@ -1,0 +1,20 @@
+{
+  "name": "club-website",
+  "version": "1.0.0",
+  "description": "A dynamic website for a college club.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-sqlite3": "^0.9.15",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.0.2",
+    "sqlite3": "^5.1.7"
+  }
+}

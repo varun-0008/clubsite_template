@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Alan Turing Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/syle.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <header>
+        <nav>
+            <a href="home.html" class="logo"><img src="assets/logo.png" alt="Club Logo" /></a>
+            <div class="hamburger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+            <div class="nav-content">
+                <ul class="nav-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="members.html">Board members</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="announcements.html">Announcements</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                    <li><a href="home.html#contact">Contact Us</a></li>
+                </ul>
+                <div class="auth-section">
+                    <!-- Auth UI managed by script -->
+                    <img src="images/profile-placeholder.png" alt="Profile" class="profile-pic">
+                    <div class="auth-buttons-container">
+                        <a href="/login.html" class="auth-button login">Login</a>
+                        <a href="/signup.html" class="auth-button signup">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <div class="about-intro">
+                <h2>Our Gallery</h2>
+                <p class="about-subtitle">A visual journey through our events, workshops, and community moments.</p>
+            </div>
+            <div id="gallery-container">
+                <!-- Gallery sections will be dynamically inserted here -->
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="main-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <a href="home.html" class="logo"><img src="assets/logo.png" alt="Club Logo" /></a>
+                <p>A vibrant community of tech enthusiasts, innovators, and future leaders dedicated to fostering learning and growth.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <li><a href="announcements.html">Announcements</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:yourclub@yourschool.edu" id="footer-contact-email">yourclub@yourschool.edu</a></p>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" id="social-instagram-link" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" id="social-discord-link" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="#" id="social-linkedin-link" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" id="social-github-link" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p id="footer-copyright">&copy; 2024 Alan Turing Club. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const galleryContainer = document.getElementById('gallery-container');
+
+            try {
+                const response = await fetch('/api/gallery_sections');
+                const sections = await response.json();
+
+                if (sections.length === 0) {
+                    galleryContainer.innerHTML = '<p>No gallery sections have been added yet. Check back soon!</p>';
+                    return;
+                }
+
+                sections.forEach(section => {
+                    const sectionEl = document.createElement('div');
+                    sectionEl.className = 'gallery-section';
+
+                    const titleEl = document.createElement('h3');
+                    titleEl.className = 'gallery-section-title';
+                    titleEl.textContent = section.title;
+                    sectionEl.appendChild(titleEl);
+
+                    const gridEl = document.createElement('div');
+                    gridEl.className = 'gallery-grid';
+
+                    for (let i = 1; i <= 6; i++) {
+                        const imageUrl = section[`image_url_${i}`];
+                        if (imageUrl) {
+                            const imgEl = document.createElement('img');
+                            imgEl.src = imageUrl;
+                            imgEl.alt = `${section.title} - Image ${i}`;
+                            imgEl.loading = 'lazy';
+                            gridEl.appendChild(imgEl);
+                        }
+                    }
+
+                    sectionEl.appendChild(gridEl);
+                    galleryContainer.appendChild(sectionEl);
+                });
+            } catch (error) {
+                console.error('Error fetching gallery:', error);
+                galleryContainer.innerHTML = '<p>Could not load the gallery. Please try again later.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
